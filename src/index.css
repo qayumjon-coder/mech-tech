@@ -1,0 +1,19 @@
+@import "@fontsource/chakra-petch/400.css";
+@import "@fontsource/chakra-petch/500.css";
+@import "@fontsource/chakra-petch/600.css";
+@import "@fontsource/chakra-petch/700.css";
+@import "tailwindcss";
+
+.container {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@theme {
+  --font-chakra: "Chakra Petch", sans-serif;
+}
+
+body {
+  background: oklch(87.2% 0.01 258.338);
+}
