@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import Toolbar from "../components/Toolbar";
 
 const Landing = () => {
   return (

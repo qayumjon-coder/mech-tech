@@ -1,8 +1,50 @@
-@import "@fontsource/chakra-petch/400.css";
+/* 1. Fontlar: @import'lar har doim eng tepada bo'lishi kerak */
 @import "@fontsource/chakra-petch/500.css";
 @import "@fontsource/chakra-petch/600.css";
 @import "@fontsource/chakra-petch/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
 @import "tailwindcss";
+
+@theme {
+  /* ───────── FONTLAR ───────── */
+  --font-display: "Chakra Petch", sans-serif; /* sarlavhalar, tugmalar, yorliqlar */
+  --font-sans: "Inter", sans-serif;           /* oddiy matn */
+  --font-mono: "JetBrains Mono", monospace;   /* statistika raqamlari */
+
+  /* ───────── FON VA YUZALAR ───────── */
+  --color-bg: #f5faf9;       /* sahifaning asosiy fon rangi (sage) */
+  --color-bg-deep: #354240;  /* qoraroq sage: kartochka pastki bandi, yopiq slot */
+  --color-card: #f1f4f3;     /* oq maydon: kartochka, modal, input */
+  --color-border: #5c7470;   /* hamma chegara va ajratuvchi chiziqlar */
+
+  /* ───────── MATN ───────── */
+  --color-text-dark: #172022;  /* asosiy matn. Sage va oq ustida DOIM shu */
+  --color-text-light: #e8eeec; /* faqat to'q fonda yoki sage ustidagi KATTA qalin matn */
+  --color-text-muted: #3f5350; /* ikkinchi darajali matn: yorliq, placeholder, izoh */
+
+  /* ───────── ACCENT (bosiladigan va muhim joylar) ───────── */
+  --color-accent: #0f766e;          /* primary tugma, havola, faol holat, focus ring */
+  --color-accent-hover: #0b5c56;    /* accent ustiga sichqoncha olib kelinganda */
+  --color-accent-contrast: #f1f4f3; /* accent fon ustidagi matn rangi */
+
+  /* ───────── HOLATLAR ───────── */
+  --color-good: #0f766e; /* taqqoslashda eng yaxshi qiymat */
+  --color-bad: #b42318;  /* xato, yomon qiymat, validatsiya xabari */
+
+  /* ───────── RARITY (mavzuga bog'liq emas, doim shu ranglar) ───────── */
+  --color-rare: #2563eb;      /* ko'k */
+  --color-epic: #7e22ce;      /* binafsha */
+  --color-legendary: #b45309; /* amber */
+
+  /* ───────── SHAKL ───────── */
+  --radius-card: 2px; /* harbiy uslub: deyarli to'g'ri burchak */
+
+  /* ───────── DEAFULT HOVER ───────── */
+  --color-hover-bg: #e8eeec23; /* hover fon rangi: oq ustida, kartochka ustida */
+}
 
 .container {
   max-width: 1440px;
@@ -10,10 +52,66 @@
   padding-inline: 20px;
 }
 
-@theme {
-  --font-chakra: "Chakra Petch", sans-serif;
+/* ───────── ASOSIY STILLAR ───────── */
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+  }
+
+  /* Hamma sarlavha: Chakra Petch, katta harf, harflar orasi kengroq */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #f5faf9;
+    color: #354240;
+    color: #e8eeec23;
+    color: #038f83;
+  }
 }
 
-body {
-  background: oklch(87.2% 0.01 258.338);
+/* ───────── YORDAMCHI KLASSLAR ───────── */
+
+/* Kesilgan burchak: <div className="clip-corner"> */
+@utility clip-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+@utility clip-tab {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 26px),
+    calc(100% - 22px) 100%,
+    22px 100%,
+    0 calc(100% - 26px)
+  );
+}
+
+/* Yangi brauzerlar uchun: yumaloq burchakli variant */
+@supports (clip-path: shape(from 0 0, close)) {
+  .clip-tab {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+      vline to calc(100% - 32px),
+      curve to calc(100% - 3.9px) calc(100% - 21.4px) with 100% calc(100% - 26px),
+      line to calc(100% - 18.1px) calc(100% - 4.6px),
+      curve to calc(100% - 28px) 100% with calc(100% - 22px) 100%,
+      hline to 28px,
+      curve to 18.1px calc(100% - 4.6px) with 22px 100%,
+      line to 3.9px calc(100% - 21.4px),
+      curve to 0 calc(100% - 32px) with 0 calc(100% - 26px),
+      close
+    );
+  }
 }
