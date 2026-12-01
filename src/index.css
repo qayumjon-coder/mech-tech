@@ -76,14 +76,62 @@
 
 /* Kesilgan burchak: <div className="clip-corner"> */
 @utility clip-corner {
+  --c: 14px; /* kesilish kattaligi */
+  --d: 4px;  /* yumaloqlik (kattaroq = yumshoqroq) */
+  --k: calc(var(--d) * 0.7071);
+
+  /* Eski brauzerlar: radiussiz, hamma burchagi kesilgan */
   clip-path: polygon(
-    0 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% 100%,
-    12px 100%,
-    0 calc(100% - 12px)
+    var(--c) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c)),
+    0 var(--c)
   );
+
+  /* Yangi brauzerlar: kesilgan uchlari yumaloq */
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+      from calc(var(--c) + var(--d)) 0,
+
+      /* yuqori chiziq va o'ng-yuqori burchak */
+      hline to calc(100% - var(--c) - var(--d)),
+      curve to calc(100% - var(--c) + var(--k)) var(--k)
+        with calc(100% - var(--c)) 0,
+      line to calc(100% - var(--k)) calc(var(--c) - var(--k)),
+      curve to 100% calc(var(--c) + var(--d))
+        with 100% var(--c),
+
+      /* o'ng chiziq va o'ng-pastki burchak */
+      vline to calc(100% - var(--c) - var(--d)),
+      curve to calc(100% - var(--k)) calc(100% - var(--c) + var(--k))
+        with 100% calc(100% - var(--c)),
+      line to calc(100% - var(--c) + var(--k)) calc(100% - var(--k)),
+      curve to calc(100% - var(--c) - var(--d)) 100%
+        with calc(100% - var(--c)) 100%,
+
+      /* pastki chiziq va chap-pastki burchak */
+      hline to calc(var(--c) + var(--d)),
+      curve to calc(var(--c) - var(--k)) calc(100% - var(--k))
+        with var(--c) 100%,
+      line to var(--k) calc(100% - var(--c) + var(--k)),
+      curve to 0 calc(100% - var(--c) - var(--d))
+        with 0 calc(100% - var(--c)),
+
+      /* chap chiziq va chap-yuqori burchak */
+      vline to calc(var(--c) + var(--d)),
+      curve to var(--k) calc(var(--c) - var(--k))
+        with 0 var(--c),
+      line to calc(var(--c) - var(--k)) var(--k),
+      curve to calc(var(--c) + var(--d)) 0
+        with var(--c) 0,
+
+      close
+    );
+  }
 }
 
 @utility clip-tab {
