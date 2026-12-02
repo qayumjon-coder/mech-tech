@@ -4,6 +4,7 @@ interface LinksList {
   id: number;
   title: string;
   link: string;
+  icon: string;
 }
 
 const links: LinksList[] = [
@@ -11,29 +12,34 @@ const links: LinksList[] = [
     id: 1,
     title: "Weapons",
     link: "/weapons",
+    icon: "/icons/weapon-icon.png",
   },
   {
     id: 2,
     title: "Mechs",
     link: "/mechs",
+    icon: "/icons/mech-icon.png",
   },
 
   {
     id: 3,
     title: "Pilots",
     link: "/pilots",
+    icon: "/icons/pilot-icon.png",
   },
 
   {
     id: 4,
     title: "Mods",
     link: "/mods",
+    icon: "/icons/mod-icon.png",
   },
 
   {
     id: 5,
     title: "Implants",
     link: "/implants",
+    icon: "/icons/implant-icon.png",
   },
 ];
 
@@ -64,6 +70,7 @@ const Header = () => {
                   key={item.id}
                   {...item}
                   style="text-text-light font-display text-lg"
+                  icon={item.icon}
                 />
               ))}
             </ul>
