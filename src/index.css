@@ -13,12 +13,14 @@
   --font-display: "Chakra Petch", sans-serif; /* sarlavhalar, tugmalar, yorliqlar */
   --font-sans: "Inter", sans-serif;           /* oddiy matn */
   --font-mono: "JetBrains Mono", monospace;   /* statistika raqamlari */
+  --font-arame: "Arame", sans-serif;                 /* o'yin ichidagi matnlar, dialoglar */
 
   /* ───────── FON VA YUZALAR ───────── */
   --color-bg: #f5faf9;       /* sahifaning asosiy fon rangi (sage) */
   --color-bg-deep: #475856;  /* qoraroq sage: kartochka pastki bandi, yopiq slot */
   --color-card: #f1f4f3;     /* oq maydon: kartochka, modal, input */
   --color-border: #5c7470;   /* hamma chegara va ajratuvchi chiziqlar */
+  --color-bg-natural: #c4d1d1; /* oq va sage fonlar orasidagi tabiiy rang: input, placeholder, tooltip */
 
   /* ───────── MATN ───────── */
   --color-text-dark: #172022;  /* asosiy matn. Sage va oq ustida DOIM shu */
@@ -56,6 +58,15 @@
   color: #475856;
   color: #4d7c0f;
   color: #d7dddc;
+  color: #c4d1d1;
+}
+
+@font-face {
+  font-family: "Arame";
+  src:
+    url("./assets/fonts/arame.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
 
 /* ───────── ASOSIY STILLAR ───────── */
@@ -249,6 +260,157 @@
       curve to 0 calc(100% - var(--c) - var(--d))
         with 0 calc(100% - var(--c)),
 
+      close
+    );
+  }
+}
+
+@utility clip-br-cut {
+  --c: 16px; /* kesilish kattaligi (45°) */
+  --d: 4px;  /* yumaloqlik: kattaroq = yumshoqroq */
+  --k: calc(var(--d) * 0.7071);
+
+  /* Eski brauzerlar: radiussiz */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    0 100%
+  );
+
+  /* Yangi brauzerlar: kesilgan uchlari yumaloq */
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+
+      /* o'ng chet va kesilgan burchak */
+      vline to calc(100% - var(--c) - var(--d)),
+      curve to calc(100% - var(--k)) calc(100% - var(--c) + var(--k))
+        with 100% calc(100% - var(--c)),
+      line to calc(100% - var(--c) + var(--k)) calc(100% - var(--k)),
+      curve to calc(100% - var(--c) - var(--d)) 100%
+        with calc(100% - var(--c)) 100%,
+
+      hline to 0,
+      close
+    );
+  }
+}
+
+@utility clip-slant-r {
+  --h: 48px; /* elementning balandligi (utility o'zi qo'yadi) */
+  --t: 0.5;  /* qiyalik: 0.5 ≈ 27°, 1 = aniq 45° */
+  --d: 4px;  /* yumaloqlik: kattaroq = yumshoqroq */
+
+  height: var(--h);
+
+  /* Eski brauzerlar: radiussiz */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--h) * var(--t)) 100%,
+    0 100%
+  );
+
+  /* Yangi brauzerlar: ikkala o'ng burchak yumaloq */
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+      from 0 0,
+
+      /* tepa chiziq va o'ng-yuqori burchak */
+      hline to calc(100% - var(--d)),
+      curve to calc(100% - var(--t) * var(--d)) var(--d)
+        with 100% 0,
+
+      /* qiya chet */
+      line to calc(100% - var(--h) * var(--t) + var(--t) * var(--d)) calc(100% - var(--d)),
+
+      /* o'ng-pastki burchak */
+      curve to calc(100% - var(--h) * var(--t) - var(--d)) 100%
+        with calc(100% - var(--h) * var(--t)) 100%,
+
+      /* pastki chiziq */
+      hline to 0,
+      close
+    );
+  }
+}
+
+@utility clip-slant-l {
+  --h: 48px; /* elementning balandligi (utility o'zi qo'yadi) */
+  --t: 0.5;  /* qiyalik: 0.5 ≈ 27°, 1 = aniq 45° */
+  --d: 4px;  /* yumaloqlik: kattaroq = yumshoqroq */
+
+  height: var(--h);
+
+  /* Eski brauzerlar: radiussiz */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    calc(var(--h) * var(--t)) 100%
+  );
+
+  /* Yangi brauzerlar: ikkala chap burchak yumaloq */
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+      from var(--d) 0,
+
+      /* chap-yuqori burchak */
+      curve to calc(var(--t) * var(--d)) var(--d)
+        with 0 0,
+
+      /* qiya chet */
+      line to calc(var(--h) * var(--t) - var(--t) * var(--d)) calc(100% - var(--d)),
+
+      /* chap-pastki burchak */
+      curve to calc(var(--h) * var(--t) + var(--d)) 100%
+        with calc(var(--h) * var(--t)) 100%,
+
+      /* pastki chiziq, o'ng chet, tepa chiziq (o'ng burchaklar to'g'ri) */
+      hline to 100%,
+      vline to 0,
+      close
+    );
+  }
+}
+
+@utility clip-slant-l-rev {
+  --h: 48px; /* elementning balandligi (utility o'zi qo'yadi) */
+  --t: 0.5;  /* qiyalik: 0.5 ≈ 27°, 1 = aniq 45° */
+  --d: 4px;  /* yumaloqlik: kattaroq = yumshoqroq */
+
+  height: var(--h);
+
+  /* Eski brauzerlar: radiussiz */
+  clip-path: polygon(
+    calc(var(--h) * var(--t)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  /* Yangi brauzerlar: ikkala chap burchak yumaloq */
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+      from calc(var(--h) * var(--t) + var(--d)) 0,
+
+      /* chap-yuqori burchak (ichkariga kirgan) */
+      curve to calc(var(--h) * var(--t) - var(--t) * var(--d)) var(--d)
+        with calc(var(--h) * var(--t)) 0,
+
+      /* qiya chet */
+      line to calc(var(--t) * var(--d)) calc(100% - var(--d)),
+
+      /* chap-pastki burchak */
+      curve to var(--d) 100%
+        with 0 100%,
+
+      /* pastki chiziq, o'ng chet, tepa chiziq (o'ng burchaklar to'g'ri) */
+      hline to 100%,
+      vline to 0,
       close
     );
   }
